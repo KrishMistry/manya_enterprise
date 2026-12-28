@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071930;
+  --color-navy-900: #0B2545;
+  --color-navy-800: #123663;
+  --color-navy-700: #1B4B85;
+  --color-cobalt-600: #1565C0;
+  --color-cobalt-700: #0F4C99;
+  --color-cobalt-50: #EEF4FC;
+  --color-cobalt-100: #DCE9F9;
+  --color-emerald-brand: #0D7A5F;
+  --color-emerald-dark: #0A624C;
+  --color-emerald-50: #EDF7F4;
+  --color-emerald-100: #D3ECE4;
+  --color-amber-brand: #B45309;
+  --color-amber-50: #FDF6E9;
+  --color-surface: #F2F6FB;
+  --color-surface-alt: #E8EFF7;
+  --color-border: #D2DCE8;
+  --color-border-strong: #B8C7D9;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #1E293B;
+    background-color: #FFFFFF;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1565C0;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle horizontal field documentation strip */
+.field-gallery-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.field-gallery-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.field-gallery-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  will-change: scroll-position;
+}
+
+/* Subtle page transition */
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFade 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
