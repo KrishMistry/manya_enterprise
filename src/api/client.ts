@@ -21,7 +21,7 @@ export interface BackendHealthResponse {
 
 /**
  * Submit inquiry to the backend API /api/inquiries.
- * On static hosts (e.g. GitHub Pages) where no Node server exists, sets backendUnavailable: true
+ * On static hosts where no Node server exists, sets backendUnavailable: true
  * so the UI can proceed directly to Mail App / Gmail / Outlook / WhatsApp dispatch.
  */
 export async function submitInquiryToBackend(

@@ -52,7 +52,6 @@ Full-stack corporate website and inquiry portal for **Manya Enterprise** (Vadoda
 │   ├── robots.txt                    # Search engine crawl rules
 │   └── sitemap.xml                   # XML sitemap for www.manyaenterprise.in
 │
-├── CNAME                             # Custom domain record (manyaenterprise.in)
 ├── Dockerfile                        # Multi-stage production container build (Node 20 Alpine)
 ├── .dockerignore
 ├── .env.example                      # Environment variable template
@@ -109,8 +108,8 @@ docker build -t manya-enterprise .
 docker run -p 3000:3000 -e NODE_ENV=production -e ADMIN_API_TOKEN="your-secret" manya-enterprise
 ```
 
-### 3. Static Frontend Only (Netlify / Cloudflare Pages / GitHub Pages)
+### 3. Static Frontend Only (Netlify / Cloudflare Pages)
 Run `npm run build:client` and publish the `dist/` folder. The `/api/inquiries` backend logging endpoint requires the Node server; direct Mail App, Gmail, Outlook, and WhatsApp inquiry dispatch work in the browser.
 
 ### Custom Domain (`manyaenterprise.in`)
-The root `CNAME` file is configured for `manyaenterprise.in`. Point DNS records to your hosting provider and enable HTTPS.
+Point DNS records to your hosting provider and enable HTTPS.

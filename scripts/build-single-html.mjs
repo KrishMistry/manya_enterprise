@@ -29,7 +29,7 @@ const jsCode = fs.readFileSync(path.join(distAssetsDir, jsFile), 'utf8');
 // Safely escape closing script tags inside inlined JS
 const safeJsCode = jsCode.replace(/<\/script/gi, '<\\/script');
 
-// 4. Read template and inline compiled CSS + JS directly into standalone index.html
+// 4. Read the template and inline compiled CSS + JS into a standalone index.html
 let html = fs.readFileSync(templatePath, 'utf8');
 
 // Inline CSS just before </head> (callback prevents $ replacement token expansion)
@@ -52,7 +52,7 @@ if (html.includes('/src/main.tsx')) {
   throw new Error('Merged index.html unexpectedly still references /src/main.tsx');
 }
 
-// Write merged self-contained index.html to BOTH repo root (for GitHub Pages static.yml) and dist/
+// Write the merged self-contained index.html to both the repo root and dist/
 fs.writeFileSync(indexPath, html, 'utf8');
 fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
 
