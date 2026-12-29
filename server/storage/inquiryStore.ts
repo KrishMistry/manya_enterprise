@@ -5,10 +5,7 @@ import { InquiryFormData } from '../../src/types';
 class InquiryStore {
   private inquiries: StoredInquiry[] = [];
 
-  public add(
-    formData: InquiryFormData,
-    metadata?: { clientIp?: string; userAgent?: string }
-  ): StoredInquiry {
+  public add(formData: InquiryFormData): StoredInquiry {
     const suffix = crypto.randomBytes(4).toString('hex').toUpperCase();
     const id = `INQ-MANYA-${Date.now().toString(36).toUpperCase()}-${suffix}`;
     const newInquiry: StoredInquiry = {
@@ -16,8 +13,6 @@ class InquiryStore {
       id,
       createdAt: new Date().toISOString(),
       status: 'new',
-      clientIp: metadata?.clientIp,
-      userAgent: metadata?.userAgent
     };
 
     this.inquiries.unshift(newInquiry);

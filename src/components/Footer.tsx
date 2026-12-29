@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div className="flex items-center gap-3">
               <div className="bg-white p-1.5 rounded-[2px] shrink-0">
                 <img
-                  src="./public/assets/aistudio/MANYA_ENTERPRISE_LOGO_daf25935.png"
+                  src="/assets/aistudio/MANYA_ENTERPRISE_LOGO_daf25935.png"
                   alt="Manya Enterprise logo"
                   className="h-9 w-auto object-contain block"
                 />

@@ -200,7 +200,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               src={COMPANY_DETAILS.location.mapEmbedUrl}
               className="w-full h-full border-0"
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="no-referrer"
               sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               allowFullScreen
             />

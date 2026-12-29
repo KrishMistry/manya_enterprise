@@ -52,7 +52,7 @@ Full-stack corporate website and inquiry portal for **Manya Enterprise** (Vadoda
 │   ├── robots.txt                    # Search engine crawl rules
 │   └── sitemap.xml                   # XML sitemap for www.manyaenterprise.in
 │
-├── Dockerfile                        # Multi-stage production container build (Node 20 Alpine)
+├── Dockerfile                        # Multi-stage production container build (Node 24 Alpine)
 ├── .dockerignore
 ├── .env.example                      # Environment variable template
 ├── index.html                        # HTML shell with SEO, OpenGraph, Twitter Card & Schema.org JSON-LD
@@ -88,7 +88,8 @@ Copy `.env.example` to `.env` when running outside managed hosting:
 |---|---|---|
 | `PORT` | No | HTTP port (default `3000`) |
 | `NODE_ENV` | No | Set to `production` for production deployments |
-| `ADMIN_API_TOKEN` | No | Secret Bearer token to unlock `GET /api/inquiries` and `GET /api/inquiries/stats`. If left empty, these admin read endpoints stay disabled. |
+| `ADMIN_API_TOKEN` | No | Random secret of at least 32 bytes to unlock `GET /api/inquiries` and `GET /api/inquiries/stats`. If left empty, these admin read endpoints stay disabled. |
+| `TRUST_PROXY_HOPS` | No | Number of trusted reverse-proxy hops (default `0`). Set only when direct access to the app server is restricted to those proxies. |
 
 ---
 
@@ -110,6 +111,13 @@ docker run -p 3000:3000 -e NODE_ENV=production -e ADMIN_API_TOKEN="your-secret" 
 
 ### 3. Static Frontend Only (Netlify / Cloudflare Pages)
 Run `npm run build:client` and publish the `dist/` folder. The `/api/inquiries` backend logging endpoint requires the Node server; direct Mail App, Gmail, Outlook, and WhatsApp inquiry dispatch work in the browser.
+Configure the hosting provider to send HTTPS and equivalent security response headers; the HTML policy alone cannot set HSTS or frame-ancestor controls.
+
+### Production Data Storage
+Inquiry records currently exist only in process memory and are limited to the latest 100 entries. A restart, redeploy, or additional server instance can lose or split submissions. Configure durable database storage and backups before relying on backend inquiry logging in production.
+
+### Checks
+Run `npm run check` for typechecking and the production build. Run `npm test` for the local HTTP security regression suite and production build.
 
 ### Custom Domain (`manyaenterprise.in`)
 Point DNS records to your hosting provider and enable HTTPS.

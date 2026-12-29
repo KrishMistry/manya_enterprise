@@ -56,7 +56,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
     applications: 'Chemical units, dyestuff plants, dairy facilities, manufacturing estates',
     inquiryServiceValue: 'ETP Plant Setup',
-    image: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.28_991e0087.jpeg',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.28_991e0087.jpeg',
   },
   {
     id: 'etp-chemical-supply',
@@ -75,7 +75,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
     applications: 'Primary settling, clariflocculation, sludge dewatering, pH neutralization',
     inquiryServiceValue: 'ETP Chemical Supply',
-    image: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.31.33_09aba1b1.jpeg',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.31.33_09aba1b1.jpeg',
   },
   {
     id: 'chlorination-plant-supply',
@@ -94,7 +94,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
     applications: 'Treated effluent disinfection, cooling towers, utility water lines',
     inquiryServiceValue: 'Chlorination Plant',
-    image: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.53__1__3bd0edda.jpeg',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.53__1__3bd0edda.jpeg',
   },
   {
     id: 'air-diffuser-system',
@@ -113,7 +113,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
     applications: 'Aerobic aeration basins, equalization tanks, biological reactors',
     inquiryServiceValue: 'Air Diffuser System',
-    image: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.28_991e0087.jpeg',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.28_991e0087.jpeg',
   },
   {
     id: 'bectofine-bio-culture',
@@ -132,7 +132,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
     applications: 'Chemical, pharmaceutical, dairy, textile, and dye effluent plants',
     inquiryServiceValue: 'Bectofine',
-    image: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.29_919df154.jpeg',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.29_919df154.jpeg',
   },
   {
     id: 'labor-supply',
@@ -151,7 +151,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
     applications: 'Continuous industrial ETP operations, maintenance shutdowns, utilities',
     inquiryServiceValue: 'Labor Supply',
-    image: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.33.46_67083794.jpeg',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.33.46_67083794.jpeg',
   },
 ];
 
@@ -245,8 +245,8 @@ export const CORE_VALUES: ValueItem[] = [
 ];
 
 export const FEATURED_SITE_VIDEO = {
-  src: './public/assets/aistudio/WhatsApp_Video_2026-12-08_at_22.36.29_f045f759.mp4',
-  poster: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.28_991e0087.jpeg',
+  src: '/assets/aistudio/WhatsApp_Video_2026-12-08_at_22.36.29_f045f759.mp4',
+  poster: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.28_991e0087.jpeg',
   title: 'Active ETP Aeration Basin',
   category: 'Air Diffuser System',
   description:
@@ -256,7 +256,7 @@ export const FEATURED_SITE_VIDEO = {
 export const GALLERY_MEDIA_DATA: GalleryMediaItem[] = [
   {
     id: 'aeration-diffuser-grid',
-    src: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.28_991e0087.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.28_991e0087.jpeg',
     title: 'Fine-Bubble Tubular Air Diffuser Grid',
     category: 'Air Diffuser System',
     detail:
@@ -266,7 +266,7 @@ export const GALLERY_MEDIA_DATA: GalleryMediaItem[] = [
   },
   {
     id: 'effluent-water-samples',
-    src: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.31.33_09aba1b1.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.31.33_09aba1b1.jpeg',
     title: 'Stage-Wise Effluent Water Samples',
     category: 'ETP Chemical Supply',
     detail:
@@ -276,7 +276,7 @@ export const GALLERY_MEDIA_DATA: GalleryMediaItem[] = [
   },
   {
     id: 'pp-ejector-array',
-    src: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.53__1__3bd0edda.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.53__1__3bd0edda.jpeg',
     title: 'PP/PTFE Flanged Chlorination Ejector Array',
     category: 'Chlorination Plant',
     detail:
@@ -286,7 +286,7 @@ export const GALLERY_MEDIA_DATA: GalleryMediaItem[] = [
   },
   {
     id: 'flanged-injector-closeup',
-    src: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.54_72465fe2.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.54_72465fe2.jpeg',
     title: 'Flanged Chemical Injector Assembly',
     category: 'Chlorination Plant',
     detail:
@@ -296,7 +296,7 @@ export const GALLERY_MEDIA_DATA: GalleryMediaItem[] = [
   },
   {
     id: 'metallic-ejector-riser',
-    src: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.53__2__bd264eba.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.53__2__bd264eba.jpeg',
     title: 'Metallic Ejector & Riser Unit',
     category: 'ETP Plant Setup',
     detail:
@@ -306,7 +306,7 @@ export const GALLERY_MEDIA_DATA: GalleryMediaItem[] = [
   },
   {
     id: 'framed-venturi-assembly',
-    src: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.53_1e62ddbc.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.53_1e62ddbc.jpeg',
     title: 'Mounted Venturi Ejector with Flange Frame',
     category: 'Chlorination Plant',
     detail:
@@ -316,7 +316,7 @@ export const GALLERY_MEDIA_DATA: GalleryMediaItem[] = [
   },
   {
     id: 'dosing-ejector-manifold',
-    src: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.54__1__06800640.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.32.54__1__06800640.jpeg',
     title: 'Chemical Dosing Ejector with Feed Manifold',
     category: 'ETP Chemical Supply',
     detail:
@@ -326,7 +326,7 @@ export const GALLERY_MEDIA_DATA: GalleryMediaItem[] = [
   },
   {
     id: 'diffuser-anchor-block',
-    src: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.33.46_67083794.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.33.46_67083794.jpeg',
     title: 'Weighted Concrete Diffuser Anchor Block',
     category: 'Air Diffuser System',
     detail:
@@ -336,7 +336,7 @@ export const GALLERY_MEDIA_DATA: GalleryMediaItem[] = [
   },
   {
     id: 'sludge-settling-sample',
-    src: './public/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.29_919df154.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_22.36.29_919df154.jpeg',
     title: 'On-Site Sludge Settling Test',
     category: 'Bectofine Bio-Culture',
     detail:

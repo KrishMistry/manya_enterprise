@@ -4,8 +4,6 @@ export interface StoredInquiry extends InquiryFormData {
   id: string;
   createdAt: string;
   status: 'new' | 'reviewed' | 'contacted';
-  clientIp?: string;
-  userAgent?: string;
 }
 
 export interface ApiResponse<T = unknown> {

@@ -45,6 +45,11 @@ function pruneStaleIps(now: number): void {
       ipHits.set(key, recent);
     }
   }
+  while (ipHits.size > MAX_TRACKED_IPS) {
+    const oldestIp = ipHits.keys().next().value;
+    if (oldestIp === undefined) break;
+    ipHits.delete(oldestIp);
+  }
 }
 
 function enforceInquiryRateLimit(
@@ -68,6 +73,7 @@ function enforceInquiryRateLimit(
   }
 
   existing.push(now);
+  ipHits.delete(key);
   ipHits.set(key, existing);
   pruneStaleIps(now);
   next();
@@ -80,15 +86,7 @@ function verifySameOrigin(req: Request, res: Response, next: NextFunction): void
     return;
   }
 
-  const forwardedHost = req.headers['x-forwarded-host'];
-  const expectedHost = (
-    (Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost) ||
-    req.headers.host ||
-    ''
-  )
-    .split(',')[0]
-    .trim()
-    .toLowerCase();
+  const expectedHost = (req.headers.host || '').split(',')[0].trim().toLowerCase();
 
   try {
     const originHost = new URL(origin).host.toLowerCase();
@@ -115,6 +113,13 @@ function requireAdminToken(req: Request, res: Response, next: NextFunction): voi
       success: false,
       error:
         'Inquiry admin access is disabled until ADMIN_API_TOKEN is configured on the server.',
+    });
+    return;
+  }
+  if (Buffer.byteLength(configuredToken, 'utf8') < 32) {
+    res.status(503).json({
+      success: false,
+      error: 'Inquiry admin access is not available.',
     });
     return;
   }
@@ -235,9 +240,6 @@ router.post(
       return;
     }
 
-    const clientIp = getClientIp(req);
-    const userAgent = asString(req.headers['user-agent']).slice(0, 200) || 'unknown';
-
     const cleanData: InquiryFormData = {
       fullName,
       companyName,
@@ -250,12 +252,11 @@ router.post(
       urgencyLevel,
     };
 
-    const stored = inquiryStore.add(cleanData, { clientIp, userAgent });
+    const stored = inquiryStore.add(cleanData);
 
     res.status(201).json({
       success: true,
-      message:
-        'Inquiry received and logged successfully. Our team will contact you shortly.',
+      message: 'Inquiry received successfully. Our team will contact you shortly.',
       data: {
         inquiryId: stored.id,
         createdAt: stored.createdAt,

@@ -12,21 +12,44 @@ async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
   const isProd = process.env.NODE_ENV === 'production';
+  const configuredProxyHops = Number(process.env.TRUST_PROXY_HOPS);
+  const trustedProxyHops = Number.isSafeInteger(configuredProxyHops) && configuredProxyHops >= 0
+    ? configuredProxyHops
+    : 0;
 
   app.disable('x-powered-by');
-  app.set('trust proxy', 1);
+  app.set('trust proxy', trustedProxyHops);
 
-  // Security headers (omits X-Frame-Options to remain compatible with preview iframes)
+  const contentSecurityPolicy = [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "script-src 'self'",
+    "script-src-attr 'none'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' data: blob:",
+    "media-src 'self' blob:",
+    "connect-src 'self'",
+    'frame-src https://maps.google.com https://www.google.com',
+    "form-action 'self' mailto:",
+    ...(isProd ? ["frame-ancestors 'self'"] : []),
+  ].join('; ');
+
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Content-Security-Policy', contentSecurityPolicy);
     res.setHeader(
       'Permissions-Policy',
       'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
     );
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
-    if (isProd && (req.secure || req.headers['x-forwarded-proto'] === 'https')) {
+    if (isProd) {
+      res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    }
+    if (isProd && req.secure) {
       res.setHeader(
         'Strict-Transport-Security',
         'max-age=31536000; includeSubDomains'
@@ -37,7 +60,7 @@ async function startServer() {
 
   // Strict payload size limits to mitigate memory-exhaustion / oversized POST attacks
   app.use(express.json({ limit: '16kb' }));
-  app.use(express.urlencoded({ extended: true, limit: '16kb' }));
+  app.use(express.urlencoded({ extended: false, limit: '16kb' }));
 
   // Serve uploaded field photos & video directly with dotfile denial
   const publicPath = path.resolve(__dirname, 'public');
