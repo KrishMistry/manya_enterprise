@@ -3,6 +3,10 @@ build/
 dist/
 server.js
 coverage/
+backups/
+*.dump
+*.backup
+*.sql.gz
 .DS_Store
 *.log
 .env*

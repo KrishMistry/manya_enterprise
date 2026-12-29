@@ -1,4 +1,92 @@
-import { InquiryFormData, ServiceItem, CompanyInfo } from '../types';
+import {
+  AdminInquiry,
+  AdminInquiryPage,
+  AdminInquiryStats,
+  AdminUser,
+  InquiryFormData,
+  ServiceItem,
+  CompanyInfo,
+} from '../types';
+
+export interface AdminSessionResponse {
+  success: boolean;
+  authenticated: boolean;
+  user: AdminUser | null;
+  csrfToken: string;
+}
+
+async function adminRequest<T>(
+  url: string,
+  options: RequestInit = {},
+  csrfToken?: string
+): Promise<T> {
+  const headers = new Headers(options.headers);
+  if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+  if (csrfToken) headers.set('X-CSRF-Token', csrfToken);
+  const response = await fetch(url, {
+    ...options,
+    headers,
+    credentials: 'same-origin',
+    cache: 'no-store',
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result) {
+    throw new Error(typeof result?.error === 'string' ? result.error : 'Admin request failed.');
+  }
+  return result as T;
+}
+
+export const fetchAdminSession = (): Promise<AdminSessionResponse> =>
+  adminRequest('/api/admin/session');
+
+export const loginAdmin = (
+  email: string,
+  password: string,
+  csrfToken: string
+): Promise<{ success: boolean; user: AdminUser; csrfToken: string }> =>
+  adminRequest('/api/admin/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  }, csrfToken);
+
+export const logoutAdmin = (csrfToken: string): Promise<{ success: boolean }> =>
+  adminRequest('/api/admin/logout', { method: 'POST' }, csrfToken);
+
+export const fetchAdminInquiries = (options: {
+  limit: number;
+  offset: number;
+  search: string;
+  status: string;
+}): Promise<AdminInquiryPage & { success: boolean }> => {
+  const query = new URLSearchParams({
+    limit: String(options.limit),
+    offset: String(options.offset),
+  });
+  if (options.search) query.set('search', options.search);
+  if (options.status) query.set('status', options.status);
+  return adminRequest(`/api/admin/inquiries?${query.toString()}`);
+};
+
+export const fetchAdminInquiry = (id: string): Promise<{ success: boolean; data: AdminInquiry }> =>
+  adminRequest(`/api/admin/inquiries/${encodeURIComponent(id)}`);
+
+export const fetchAdminStats = (): Promise<{ success: boolean; data: AdminInquiryStats }> =>
+  adminRequest('/api/admin/inquiries/stats');
+
+export const updateAdminInquiryStatus = (
+  id: string,
+  status: AdminInquiry['status'],
+  csrfToken: string
+): Promise<{ success: boolean; data: AdminInquiry }> =>
+  adminRequest(`/api/admin/inquiries/${encodeURIComponent(id)}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  }, csrfToken);
+
+export const deleteAdminInquiry = (id: string, csrfToken: string): Promise<{ success: boolean }> =>
+  adminRequest(`/api/admin/inquiries/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  }, csrfToken);
 
 export interface BackendInquiryResponse {
   success: boolean;
@@ -37,7 +125,7 @@ export async function submitInquiryToBackend(
       body: JSON.stringify(data),
     });
 
-    if (response.status === 404 || response.status === 405 || response.status === 501) {
+    if (response.status === 404 || response.status === 405 || response.status === 501 || response.status === 503) {
       return {
         success: false,
         backendUnavailable: true,

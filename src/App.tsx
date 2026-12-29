@@ -9,6 +9,7 @@ import { AboutPage } from './components/pages/AboutPage';
 import { ServicesPage } from './components/pages/ServicesPage';
 import { IndustriesPage } from './components/pages/IndustriesPage';
 import { ContactPage } from './components/pages/ContactPage';
+import { AdminPage } from './components/pages/AdminPage';
 
 const PAGE_TITLES: Record<PageType, string> = {
   home: `${COMPANY_DETAILS.name} | ${COMPANY_DETAILS.tagline}`,
@@ -16,6 +17,7 @@ const PAGE_TITLES: Record<PageType, string> = {
   services: `Products & Services | ${COMPANY_DETAILS.name}`,
   industries: `Industries We Serve | ${COMPANY_DETAILS.name}`,
   contact: `Contact Us | ${COMPANY_DETAILS.name}`,
+  admin: `Admin | ${COMPANY_DETAILS.name}`,
 };
 
 function normalizeRouteKey(raw: string): PageType {
@@ -24,6 +26,7 @@ function normalizeRouteKey(raw: string): PageType {
   if (key === 'services' || key === 'products') return 'services';
   if (key === 'industries' || key === 'projects') return 'industries';
   if (key === 'contact' || key === 'contact-us') return 'contact';
+  if (key === 'admin') return 'admin';
   return 'home';
 }
 
@@ -54,6 +57,8 @@ export function App() {
       window.removeEventListener('popstate', onRouteChange);
     };
   }, []);
+
+  if (currentPage === 'admin') return <AdminPage />;
 
   const handleNavigate = (page: PageType) => {
     setCurrentPage(page);

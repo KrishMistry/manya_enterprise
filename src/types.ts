@@ -1,4 +1,4 @@
-export type PageType = 'home' | 'about' | 'services' | 'industries' | 'contact';
+export type PageType = 'home' | 'about' | 'services' | 'industries' | 'contact' | 'admin';
 
 export type ServiceType =
   | 'ETP Plant Setup'
@@ -65,6 +65,32 @@ export interface InquiryFormData {
   plantCapacity?: string;
   locationCity?: string;
   urgencyLevel?: string;
+}
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  role: 'admin' | 'viewer';
+}
+
+export interface AdminInquiry extends InquiryFormData {
+  id: string;
+  reference: string;
+  createdAt: string;
+  status: 'new' | 'reviewed' | 'contacted';
+}
+
+export interface AdminInquiryPage {
+  data: AdminInquiry[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface AdminInquiryStats {
+  total: number;
+  recentCount: number;
+  byService: Record<string, number>;
 }
 
 export interface CompanyInfo {

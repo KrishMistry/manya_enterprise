@@ -11,3 +11,7 @@ server.js
 *.log
 README.md
 coverage
+backups
+*.dump
+*.backup
+*.sql.gz
