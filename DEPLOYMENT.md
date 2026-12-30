@@ -2,7 +2,7 @@
 
 ## Current Hosting Evidence
 
-Repository DNS history and passive DNS lookup show GoDaddy name servers (`domaincontrol.com`) and GitHub Pages A/AAAA/CNAME records. The actual GoDaddy hosting plan is unknown. A passive check on 2026-12-29 found `https://manyaenterprise.in` returning HTTP/2 404 from GitHub and `www.manyaenterprise.in` failing certificate hostname validation. No DNS, hosting, TLS, or repository setting was changed. Do not treat either hostname as production-ready until the owner selects a supported host and fixes the routing/certificate.
+Passive DNS lookup shows GoDaddy name servers (`domaincontrol.com`) and GitHub Pages A/AAAA/CNAME records. The actual GoDaddy hosting plan is unknown. On 2026-12-30, `https://manyaenterprise.in` redirected to `https://www.manyaenterprise.in/` and both returned HTTP 200 over GitHub Pages HTTPS. However, the live HTML referenced `/src/main.tsx`; the browser rejected it as `application/octet-stream` for a module script, so React never rendered. No DNS, hosting, TLS, or repository setting was changed during this inspection.
 
 This app requires a Node.js process and PostgreSQL for backend inquiry/admin features. GoDaddy shared hosting may not support this architecture; confirm the exact plan's Node process, reverse-proxy, persistent environment secret, and external database support before deployment. No hosting migration or purchase is implied.
 
@@ -45,7 +45,17 @@ Inject `DATABASE_URL` and `APP_SECRET` with the hosting platform's secret mechan
 
 ## Static Hosting
 
-Static-only hosting supports the public brochure site and client-side email/WhatsApp fallback but cannot provide durable inquiry storage or the admin dashboard. To use it, deploy `npm run build:client` to a host configured with SPA fallback, HTTPS, and response headers. Do not publish admin APIs or pretend inquiries were stored. The current public DNS is still mapped to GitHub Pages, while this repository no longer deploys there; DNS changes require owner approval.
+GitHub Pages is the observed static host and supports the public brochure site plus client-side email/WhatsApp fallback, but not durable inquiry storage or the admin dashboard. The restored `.github/workflows/pages.yml` builds the Vite production app and deploys `dist/`; `public/CNAME` publishes `www.manyaenterprise.in`. Vite's `/` base is correct for this custom domain. The live origin will continue serving the old source artifact until the workflow is pushed, runs successfully, and publishes the new artifact. Verify the Pages custom-domain setting after deployment.
+
+Static artifact check:
+
+```sh
+npm ci
+npm run build:client
+npm run verify:pages-build
+```
+
+The API/admin backend remains unavailable on GitHub Pages. Do not describe inquiry fallback as durable storage.
 
 ## Smoke Test and Rollback
 

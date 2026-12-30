@@ -13,6 +13,7 @@
     "build:client": "vite build",
     "build:server": "esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=server.js",
     "build:standalone": "node scripts/build-single-html.mjs",
+    "verify:pages-build": "node scripts/verify-pages-build.mjs",
     "db:migrate": "node scripts/db-migrate.mjs",
     "admin:user": "node scripts/admin-user.mjs",
     "db:purge-inquiries": "node scripts/purge-inquiries.mjs",

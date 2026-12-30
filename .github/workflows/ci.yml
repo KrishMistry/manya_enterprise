@@ -31,5 +31,8 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Verify static Pages output
+        run: npm run build:client && npm run verify:pages-build
+
       - name: Build and run security tests
         run: npm test

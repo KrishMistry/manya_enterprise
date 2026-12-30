@@ -75,6 +75,7 @@ Full-stack corporate website and inquiry portal for **Manya Enterprise** (Vadoda
 | `npm run dev` | Start the full-stack development server on port `3000` |
 | `npm run build` | Build the frontend (`dist/`) and bundle the backend (`server.js`) |
 | `npm run build:client` | Build only the frontend into `dist/` |
+| `npm run verify:pages-build` | Verify built Pages HTML, hashed JS/CSS, CNAME, and required media |
 | `npm run build:server` | Bundle only the backend into `server.js` |
 | `npm run build:standalone` | Create a standalone, self-contained HTML build |
 | `npm run db:migrate` | Apply ordered PostgreSQL migrations with an advisory lock |
@@ -126,7 +127,12 @@ docker run -p 3000:3000 -e NODE_ENV=production -e PORT=3000 manya-enterprise
 ```
 Inject `DATABASE_URL` and `APP_SECRET` through the platform's secret mechanism; do not put values in shell history or image layers.
 
-### 3. Static Frontend Only (Netlify / Cloudflare Pages)
+### 3. GitHub Pages (Static Frontend)
+Push to `main` to run `.github/workflows/pages.yml`, which builds the Vite production site, verifies its output, and deploys `dist/` with GitHub Pages. Vite uses `/` as its base because the configured site is on a custom domain. The workflow publishes `www.manyaenterprise.in` in `CNAME`; apex DNS should redirect to `www`.
+
+GitHub Pages serves only the public frontend. PostgreSQL inquiry persistence and the `/#admin` dashboard require the Node server and database and are not available on Pages. The public inquiry form retains its direct Mail App/Gmail/Outlook/WhatsApp fallback when `/api/inquiries` is missing. Do not treat a Pages form fallback as durable server-side inquiry storage.
+
+### 4. Other Static Hosts (Netlify / Cloudflare Pages)
 Run `npm run build:client` and publish the `dist/` folder. The `/api/inquiries` backend logging endpoint requires the Node server; direct Mail App, Gmail, Outlook, and WhatsApp inquiry dispatch work in the browser.
 Configure the hosting provider to send HTTPS and equivalent security response headers; the HTML policy alone cannot set HSTS or frame-ancestor controls.
 
