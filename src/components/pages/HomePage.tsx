@@ -122,7 +122,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenInquiry })
             <div className="lg:col-span-5 space-y-4">
               <div className="inline-flex items-center gap-3.5 bg-white border border-[#CBE4DB] px-4 py-2.5 rounded-[2px]">
                 <img
-                  src="/assets/aistudio/MANYA_ENTERPRISE_LOGO_daf25935.png"
+                  src="./assets/aistudio/MANYA_ENTERPRISE_LOGO_daf25935.png"
                   alt="Manya Enterprise official logo"
                   className="h-12 w-auto object-contain shrink-0"
                 />

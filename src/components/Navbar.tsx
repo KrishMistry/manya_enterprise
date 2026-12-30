@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-offset-4"
         >
           <img
-            src="/assets/aistudio/MANYA_ENTERPRISE_LOGO_daf25935.png"
+            src="./assets/aistudio/MANYA_ENTERPRISE_LOGO_daf25935.png"
             alt="Manya Enterprise logo"
             className="h-10 lg:h-11 w-auto object-contain shrink-0"
           />

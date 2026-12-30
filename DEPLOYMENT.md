@@ -2,7 +2,7 @@
 
 ## Current Hosting Evidence
 
-Passive DNS lookup shows GoDaddy name servers (`domaincontrol.com`) and GitHub Pages A/AAAA/CNAME records. The actual GoDaddy hosting plan is unknown. On 2026-12-30, `https://manyaenterprise.in` redirected to `https://www.manyaenterprise.in/` and both returned HTTP 200 over GitHub Pages HTTPS. However, the live HTML referenced `/src/main.tsx`; the browser rejected it as `application/octet-stream` for a module script, so React never rendered. No DNS, hosting, TLS, or repository setting was changed during this inspection.
+Passive DNS lookup shows GoDaddy name servers (`domaincontrol.com`) and GitHub Pages A/AAAA/CNAME records. On 2026-12-30, `https://manyaenterprise.in` redirected to `https://www.manyaenterprise.in/`, but `www`'s CNAME pointed at `manyaenterprise.github.io` instead of this repository owner's `krishmistry.github.io`. The stale host served `/src/main.tsx` as `application/octet-stream`, so React never rendered. The correct built project URL is `https://krishmistry.github.io/manya_enterprise/`. No DNS, hosting, TLS, or repository setting was changed during inspection.
 
 This app requires a Node.js process and PostgreSQL for backend inquiry/admin features. GoDaddy shared hosting may not support this architecture; confirm the exact plan's Node process, reverse-proxy, persistent environment secret, and external database support before deployment. No hosting migration or purchase is implied.
 
@@ -45,7 +45,7 @@ Inject `DATABASE_URL` and `APP_SECRET` with the hosting platform's secret mechan
 
 ## Static Hosting
 
-GitHub Pages is the observed static host and supports the public brochure site plus client-side email/WhatsApp fallback, but not durable inquiry storage or the admin dashboard. The restored `.github/workflows/pages.yml` builds the Vite production app and deploys `dist/`; `public/CNAME` publishes `www.manyaenterprise.in`. Vite's `/` base is correct for this custom domain. The live origin will continue serving the old source artifact until the workflow is pushed, runs successfully, and publishes the new artifact. Verify the Pages custom-domain setting after deployment.
+GitHub Pages is the observed static host and supports the public brochure site plus client-side email/WhatsApp fallback, but not durable inquiry storage or the admin dashboard. The `.github/workflows/pages.yml` workflow builds and deploys `dist/`; the successful run is GitHub Actions run `52705535343` for commit `ee73ce1`. The project Pages URL serves bundled JS/CSS. Vite uses relative asset URLs so the same build works under `/manya_enterprise/` and at a custom-domain root. `public/CNAME` publishes `www.manyaenterprise.in`.
 
 Static artifact check:
 
@@ -56,6 +56,10 @@ npm run verify:pages-build
 ```
 
 The API/admin backend remains unavailable on GitHub Pages. Do not describe inquiry fallback as durable storage.
+
+### Custom Domain DNS
+
+At GoDaddy DNS, change the `www` CNAME target from the stale `manyaenterprise.github.io` to `krishmistry.github.io`. Keep the existing apex GitHub Pages A/AAAA records or apex-to-www redirect if verified; do not alter unrelated MX/TXT records. In repository **Settings → Pages**, confirm the custom domain is `www.manyaenterprise.in` and wait for DNS verification and certificate provisioning. Enforce HTTPS only after GitHub reports the certificate ready. This DNS/settings action requires account access and was not performed here.
 
 ## Smoke Test and Rollback
 

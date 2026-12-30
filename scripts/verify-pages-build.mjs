@@ -19,8 +19,9 @@ if (html.includes('/src/main.tsx') || html.includes('/@vite/client')) {
 }
 
 for (const assetUrl of [script[1], stylesheet[1]]) {
-  const assetPath = path.join(dist, assetUrl.replace(/^\//, ''));
-  if (!assetUrl.startsWith('/assets/') || !fs.existsSync(assetPath)) {
+  const assetPathFromDist = assetUrl.replace(/^\.\//, '').replace(/^\//, '');
+  const assetPath = path.resolve(dist, assetPathFromDist);
+  if (!assetUrl.startsWith('./assets/') || !assetPath.startsWith(`${dist}${path.sep}`) || !fs.existsSync(assetPath)) {
     throw new Error(`Missing or invalid production asset: ${assetUrl}`);
   }
 }
@@ -39,4 +40,5 @@ console.log(JSON.stringify({
   cname,
   script: script[1],
   stylesheet: stylesheet[1],
+  base: 'relative',
 }));

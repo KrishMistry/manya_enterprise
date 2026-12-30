@@ -128,7 +128,7 @@ docker run -p 3000:3000 -e NODE_ENV=production -e PORT=3000 manya-enterprise
 Inject `DATABASE_URL` and `APP_SECRET` through the platform's secret mechanism; do not put values in shell history or image layers.
 
 ### 3. GitHub Pages (Static Frontend)
-Push to `main` to run `.github/workflows/pages.yml`, which builds the Vite production site, verifies its output, and deploys `dist/` with GitHub Pages. Vite uses `/` as its base because the configured site is on a custom domain. The workflow publishes `www.manyaenterprise.in` in `CNAME`; apex DNS should redirect to `www`.
+Push to `main` to run `.github/workflows/pages.yml`, which builds the Vite production site, verifies its output, and deploys `dist/` with GitHub Pages. Vite uses relative asset URLs so the same build works under `/manya_enterprise/` and on the custom-domain root. The workflow publishes `www.manyaenterprise.in` in `CNAME`; the `www` DNS CNAME must target `krishmistry.github.io`, and apex DNS should redirect to `www`.
 
 GitHub Pages serves only the public frontend. PostgreSQL inquiry persistence and the `/#admin` dashboard require the Node server and database and are not available on Pages. The public inquiry form retains its direct Mail App/Gmail/Outlook/WhatsApp fallback when `/api/inquiries` is missing. Do not treat a Pages form fallback as durable server-side inquiry storage.
 
