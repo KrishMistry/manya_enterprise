@@ -2,7 +2,7 @@
 
 ## Current Hosting Evidence
 
-Passive DNS lookup shows GoDaddy name servers (`domaincontrol.com`) and GitHub Pages A/AAAA/CNAME records. On 2026-12-30, `https://manyaenterprise.in` redirected to `https://www.manyaenterprise.in/`, but `www`'s CNAME pointed at `manyaenterprise.github.io` instead of this repository owner's `krishmistry.github.io`. The stale host served `/src/main.tsx` as `application/octet-stream`, so React never rendered. The correct built project URL is `https://krishmistry.github.io/manya_enterprise/`. No DNS, hosting, TLS, or repository setting was changed during inspection.
+Authoritative GoDaddy nameservers are `ns29.domaincontrol.com` and `ns30.domaincontrol.com`. On 2026-12-30 both returned all four correct GitHub Pages apex A records, one AAAA record (`2606:50c0:8000::153`), and `www CNAME -> manyaenterprise.in`. GitHub Pages custom subdomains must CNAME directly to the account host `krishmistry.github.io`, not to the apex or another account. The apex previously redirected to `www`, but the stale deployment served `/src/main.tsx` as `application/octet-stream`. The working built project URL is `https://krishmistry.github.io/manya_enterprise/`. No DNS, hosting, TLS, or repository setting was changed during inspection.
 
 This app requires a Node.js process and PostgreSQL for backend inquiry/admin features. GoDaddy shared hosting may not support this architecture; confirm the exact plan's Node process, reverse-proxy, persistent environment secret, and external database support before deployment. No hosting migration or purchase is implied.
 
@@ -59,7 +59,23 @@ The API/admin backend remains unavailable on GitHub Pages. Do not describe inqui
 
 ### Custom Domain DNS
 
-At GoDaddy DNS, change the `www` CNAME target from the stale `manyaenterprise.github.io` to `krishmistry.github.io`. Keep the existing apex GitHub Pages A/AAAA records or apex-to-www redirect if verified; do not alter unrelated MX/TXT records. In repository **Settings → Pages**, confirm the custom domain is `www.manyaenterprise.in` and wait for DNS verification and certificate provisioning. Enforce HTTPS only after GitHub reports the certificate ready. This DNS/settings action requires account access and was not performed here.
+In GoDaddy DNS, make only these website-record changes:
+
+| Type | Name | Value / action |
+|---|---|---|
+| A | `@` | Keep `185.199.108.153` |
+| A | `@` | Keep `185.199.109.153` |
+| A | `@` | Keep `185.199.110.153` |
+| A | `@` | Keep `185.199.111.153` |
+| AAAA | `@` | Keep `2606:50c0:8000::153` |
+| AAAA | `@` | Add `2606:50c0:8001::153` |
+| AAAA | `@` | Add `2606:50c0:8002::153` |
+| AAAA | `@` | Add `2606:50c0:8003::153` |
+| CNAME | `www` | Replace current `manyaenterprise.in` target with `krishmistry.github.io` |
+
+These are GitHub's documented Pages apex IPv4/IPv6 addresses and the repository owner's observed Pages hostname. The apex A records are already correct; do not remove them. IPv6 is already published, so add the other three official AAAA addresses. Do not edit nameservers. Preserve all MX, SPF, DKIM, DMARC, verification TXT, and unrelated service records. Remove only an explicitly identified conflicting `www` record when replacing it with the direct CNAME.
+
+In the repository, **Settings → Pages**, confirm the custom domain is `www.manyaenterprise.in`; wait for GitHub's DNS verification and certificate provisioning, then enable **Enforce HTTPS** when available. `public/CNAME` is included in the Actions artifact. Recheck both authoritative GoDaddy nameservers and public resolvers after saving; DNS may take up to 24 hours to propagate. No DNS/settings changes were made because GoDaddy/GitHub account access is unavailable here.
 
 ## Smoke Test and Rollback
 
